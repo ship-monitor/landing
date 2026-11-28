@@ -10,10 +10,10 @@ export const messages = {
       footerNote: "Российское ПО",
     },
     hero: {
-      tagline: "Температура холодильного оборудования под контролем 24/7",
+      tagline: "Автоматический контроль температуры холодильного оборудования 24/7",
       title: "ColdStat",
       subtitle:
-        "Промышленный холодильный контроллер и датчики температуры для автоматического контроля на пищевых производствах, складах, в аптеках и торговых сетях.",
+        "Датчики температуры ColdStat сами измеряют температуру в холодильных камерах, на пищевых производствах, складах, в аптеках и торговых сетях: ведут журнал ХАССП и отчёты для проверок и отправляют SMS и push, когда температура выходит за границы.",
       cta: "Подключить мониторинг",
     },
     arch: {
@@ -70,7 +70,7 @@ export const messages = {
       hardware: "Аппаратная часть",
       software: "Программная часть",
       sensorTitle: "Промышленный датчик температуры",
-      hubTitle: "Промышленный холодильный контроллер (Шлюз)",
+      hubTitle: "Хаб-шлюз",
       cloudTitle: "Облачный сервис мониторинга",
       sensorChipLabel: "Чип",
       sensorChipValue: "Температурный модуль + микроконтроллер",
@@ -83,7 +83,7 @@ export const messages = {
       sensorCaseLabel: "Корпус",
       sensorCaseValue: "Промышленный пластик, IP54",
       hubTypeLabel: "Тип",
-      hubTypeValue: "Промышленный холодильный контроллер",
+      hubTypeValue: "Хаб-шлюз (шлюз сбора данных)",
       hubCoreLabel: "Ядро",
       hubCoreValue: "Промышленный микроконтроллер",
       hubCommsLabel: "Связь",
@@ -109,11 +109,11 @@ export const messages = {
       heading: "Устройства",
       headingAlt: "Оборудование",
       description:
-        "Промышленные датчики температуры и холодильные контроллеры передают показания в облачную систему и продолжают контролировать объект даже при нестабильном подключении",
+        "Промышленные датчики температуры и хаб-шлюз передают показания в облачную систему и продолжают контролировать объект даже при нестабильном подключении",
       sensorCategory: "Промышленный датчик температуры",
       sensorDescription:
         "Компактный беспроводной термодатчик для холодильных камер, складов, аптек и производственных помещений. Только мониторинг: регистрирует температуру и не вмешивается в работу оборудования. Диапазон −40…+85 °C, связь с хабом по LoRa.",
-      hubCategory: "Промышленный холодильный контроллер",
+      hubCategory: "Хаб-шлюз",
       hubDescription:
         "Хаб-шлюз для объекта любого размера: собирает показания датчиков по LoRa и передаёт их на сервер. Нет интернета — отправит аварийные SMS. Поддерживает до 32 датчиков.",
       range: "Диапазон",
@@ -159,7 +159,7 @@ export const messages = {
     faq: {
       label: "Частые вопросы",
       description:
-        "Основное о подключении, уведомлениях и работе холодильных контроллеров.",
+        "Основное о подключении, уведомлениях и работе системы.",
       ask: "Задать свой вопрос",
       loadError: "Не удалось загрузить вопросы",
     },
@@ -204,10 +204,10 @@ export const messages = {
       footerNote: "Russian software",
     },
     hero: {
-      tagline: "Refrigeration equipment temperature under control 24/7",
+      tagline: "Automated temperature control for refrigeration equipment 24/7",
       title: "ColdStat",
       subtitle:
-        "An industrial refrigeration controller and temperature sensors for automated cold chain monitoring at food production facilities, warehouses, pharmacies and retail chains.",
+        "ColdStat temperature sensors measure the temperature in cold rooms, at food production facilities, warehouses, pharmacies and retail chains: they keep a HACCP log and inspection reports and send SMS and push alerts when the temperature leaves its limits.",
       cta: "Start monitoring",
     },
     arch: {
@@ -264,7 +264,7 @@ export const messages = {
       hardware: "Hardware",
       software: "Software",
       sensorTitle: "Industrial temperature sensor",
-      hubTitle: "Industrial refrigeration controller (gateway)",
+      hubTitle: "Hub gateway",
       cloudTitle: "Cloud monitoring service",
       sensorChipLabel: "Chip",
       sensorChipValue: "Temperature module + microcontroller",
@@ -277,7 +277,7 @@ export const messages = {
       sensorCaseLabel: "Enclosure",
       sensorCaseValue: "Industrial plastic, IP54",
       hubTypeLabel: "Type",
-      hubTypeValue: "Industrial refrigeration controller",
+      hubTypeValue: "Hub gateway (data collection gateway)",
       hubCoreLabel: "Core",
       hubCoreValue: "Industrial microcontroller",
       hubCommsLabel: "Connectivity",
@@ -303,11 +303,11 @@ export const messages = {
       heading: "Devices",
       headingAlt: "Equipment",
       description:
-        "Industrial temperature sensors and refrigeration controllers stream readings to the cloud and keep monitoring the site even on unstable connections",
+        "Industrial temperature sensors and a hub gateway stream readings to the cloud and keep monitoring the site even on unstable connections",
       sensorCategory: "Industrial temperature sensor",
       sensorDescription:
         "Compact wireless temperature probe for cold rooms, warehouses, pharmacies and production areas. Monitoring only: it records temperature and never interferes with the equipment. Range −40 to +85 °C, LoRa link to the hub.",
-      hubCategory: "Industrial refrigeration controller",
+      hubCategory: "Hub gateway",
       hubDescription:
         "A gateway hub for sites of any size: collects readings from probes over LoRa and forwards them to the server. No internet? It sends emergency SMS. Supports up to 32 probes.",
       range: "Range",
@@ -353,7 +353,7 @@ export const messages = {
     faq: {
       label: "FAQ",
       description:
-        "The essentials about setup, notifications and how our refrigeration controllers work.",
+        "The essentials about setup, notifications and how the system works.",
       ask: "Ask your own question",
       loadError: "Failed to load questions",
     },

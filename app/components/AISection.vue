@@ -75,7 +75,7 @@
           </div>
         </article>
 
-        <!-- Устройство 2: Хаб (промышленный холодильный контроллер) -->
+        <!-- Устройство 2: Хаб (хаб-шлюз) -->
         <article class="bg-cotton overflow-hidden rounded-[26px] border border-moonless-night/10">
           <div
             class="grid min-h-[310px] place-items-center overflow-hidden bg-[radial-gradient(circle_at_center,rgba(52,120,212,0.14),transparent_58%)]"

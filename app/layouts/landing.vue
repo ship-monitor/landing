@@ -77,9 +77,9 @@ const scrollToSection = (anchor: string) => {
                 RU
               </NuxtLink>
               <NuxtLink
-                to="/en"
+                to="/en/"
                 class="rounded-full px-3 py-1 transition-colors"
-                :class="route.path === '/en' ? 'bg-electric-blue text-cotton' : 'hover:text-electric-blue'"
+                :class="route.path === '/en/' ? 'bg-electric-blue text-cotton' : 'hover:text-electric-blue'"
                 @click="selectLocale('en')"
               >
                 EN
@@ -154,9 +154,9 @@ const scrollToSection = (anchor: string) => {
                 RU
               </NuxtLink>
               <NuxtLink
-                to="/en"
+                to="/en/"
                 class="rounded-full border border-moonless-night/15 px-4 py-2"
-                :class="route.path === '/en' ? 'bg-electric-blue text-cotton border-electric-blue' : ''"
+                :class="route.path === '/en/' ? 'bg-electric-blue text-cotton border-electric-blue' : ''"
                 @click="selectLocale('en')"
               >
                 EN

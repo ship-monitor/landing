@@ -17,20 +17,20 @@ const SEO: Record<
   }
 > = {
   ru: {
-    title: "ColdStat — система мониторинга холодильного оборудования",
+    title: "Система контроля температуры холодильного оборудования — ColdStat",
     description:
-      "Система мониторинга холодильного оборудования: промышленные датчики температуры, онлайн-контроль 24/7, push и SMS-уведомления, автоматический журнал температуры и отчёты для складов, магазинов, аптек и пищевых производств.",
+      "Автоматический контроль температуры в холодильных камерах, на складах, в аптеках и магазинах: датчики ColdStat ведут журнал ХАССП и отправляют SMS и push при отклонении.",
     ogDescription:
-      "Холодильный контроллер и датчики температуры: онлайн-мониторинг 24/7, история показаний и уведомления при выходе за заданные границы — на сайте, push или SMS.",
+      "Датчики температуры и хаб ColdStat: автоматический контроль 24/7, история показаний и уведомления при выходе за заданные границы — на сайте, push или SMS.",
     siteName: "ColdStat",
     ogLocale: "ru_RU",
   },
   en: {
-    title: "ColdStat — industrial refrigeration temperature monitoring",
+    title: "Refrigeration Temperature Control System — ColdStat",
     description:
-      "ColdStat — refrigeration controller and temperature sensors for automated cold chain monitoring at food production facilities, warehouses, pharmacies and retail chains.",
+      "Automated temperature control in cold rooms, warehouses, pharmacies and stores: ColdStat sensors keep a HACCP log and send SMS and push alerts on deviation.",
     ogDescription:
-      "Refrigeration controller and temperature sensors: 24/7 online monitoring, reading history and alerts when values leave configured limits — web, push or SMS.",
+      "Temperature sensors and a hub: 24/7 automated control, reading history and alerts when values leave configured limits — web, push or SMS.",
     siteName: "ColdStat",
     ogLocale: "en_US",
   },

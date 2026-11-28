@@ -5,14 +5,14 @@
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <hgroup class="flex flex-col gap-5">
-        <div class="text-xl">
+        <h1 class="text-xl">
           {{ $t("hero.tagline") }}
-        </div>
-        <h1
+        </h1>
+        <p
           class="text-4xl sm:text-7xl md:text-9xl font-extrabold font-accent uppercase"
         >
           {{ $t("hero.title") }}
-        </h1>
+        </p>
         <p class="mt-6 max-w-2xl text-lg text-moonless-night/70">
           {{ $t("hero.subtitle") }}
         </p>
@@ -477,7 +477,7 @@ const sensorSpecs = computed(() => [
   { label: t("tech.sensorCaseLabel"), value: t("tech.sensorCaseValue") },
 ]);
 
-// Аппаратные спецификации – хаб (холодильный контроллер)
+// Аппаратные спецификации – хаб-шлюз
 const hubSpecs = computed(() => [
   { label: t("tech.hubTypeLabel"), value: t("tech.hubTypeValue") },
   { label: t("tech.hubCoreLabel"), value: t("tech.hubCoreValue") },
