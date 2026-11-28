@@ -2,6 +2,7 @@ import { computed, ref } from "vue";
 
 import { localeRef } from "@/i18n";
 import cmsApi from "@/composables/api_cms";
+import { useCmsSnapshot, type SnapshotLoader } from "@/composables/useCmsSnapshot";
 import { pickTranslation } from "@/utils/cms_locale";
 import type { FaqItem, FaqResponse } from "@/types/faq";
 
@@ -24,7 +25,7 @@ function localize(item: FaqItem, locale: string): FaqItem {
   };
 }
 
-async function doFetch(): Promise<void> {
+async function doFetch(loadSnapshot: SnapshotLoader | null): Promise<void> {
   error.value = null;
 
   try {
@@ -57,16 +58,29 @@ async function doFetch(): Promise<void> {
   } finally {
     isLoading.value = false;
   }
+
+  if (loadSnapshot && rawItems.value.length === 0) {
+    try {
+      const items = (await loadSnapshot()).faq;
+      if (Array.isArray(items) && items.length > 0) {
+        rawItems.value = items as FaqItem[];
+        error.value = null;
+      }
+    } catch {
+      // Без снимка страница останется без FAQ, как раньше.
+    }
+  }
 }
 
 export const useFaq = () => {
   const locale = localeRef();
+  const loadSnapshot = useCmsSnapshot();
 
   const fetchFaq = (): Promise<void> => {
     if (rawItems.value.length > 0) return Promise.resolve();
     if (!inflight) {
       isLoading.value = true;
-      inflight = doFetch().finally(() => {
+      inflight = doFetch(loadSnapshot).finally(() => {
         inflight = null;
       });
     }

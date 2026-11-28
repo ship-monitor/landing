@@ -53,6 +53,10 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    storage: {
+      // Снимок контента CMS из scripts/snapshot-cms.mjs; читает server/api/cms/snapshot.get.ts.
+      cms: { driver: "fs", base: "./.output/server" },
+    },
     routeRules: {
       "/logo.webp": {
         headers: { "cache-control": "public, max-age=86400" },

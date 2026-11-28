@@ -13,6 +13,9 @@ const nuxtGlobals = {
   navigateTo: "readonly",
   useHead: "readonly",
   useSeoMeta: "readonly",
+  useRequestFetch: "readonly",
+  defineEventHandler: "readonly",
+  useStorage: "readonly",
   useAsyncData: "readonly",
   useRoute: "readonly",
   useRouter: "readonly",
@@ -42,6 +45,10 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.browser, ...nuxtGlobals } },
   },
   tseslint.configs.recommended,
+  {
+    files: ["scripts/**/*.{js,mjs}"],
+    languageOptions: { globals: { ...globals.node } },
+  },
   {
     files: ["**/*.vue"],
     extends: [...pluginVue.configs["flat/recommended"]],
