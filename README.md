@@ -34,4 +34,14 @@ docker build -t coldstat-landing --build-arg VITE_CMS_URL=https://cms.coldstat.r
 docker run -p 3000:3000 coldstat-landing
 ```
 
-Продакшен-рантайм — Node: `node .output/server/index.mjs`, порт 3000 (задаётся `NITRO_PORT`). Реверс-прокси на сервере должен проксировать `ship-monitor.ru` (включая `/en/`) на этот порт.
+Продакшен-рантайм — Node: `node .output/server/index.mjs`, порт 3000 (задаётся `NITRO_PORT`). Реверс-прокси на сервере должен проксировать `coldstat.ru` (включая `/en/`) на этот порт.
+
+## Деплой
+
+Стек на сервере описан в `docker-compose.yml`: `site`, `directus`, `database`, `cache`.
+
+Выкатка автоматическая (`.github/workflows/deploy.yml`): push в `main` запускает `npm run lint`, `npm run typecheck` и `npm run build` на GitHub, затем по SSH с ограниченным ключом выполняется `/usr/local/bin/landing-deploy` на сервере: `git pull --ff-only`, сборка образа и замена **только** `site`. Если коммит уже развёрнут, контейнер не пересоздаётся. Для PR в `main` выполняются только проверки, выкатки нет.
+
+Ключ и отпечаток хоста лежат в секретах репозитория: `DEPLOY_SSH_KEY` и `SSH_KNOWN_HOSTS`. На сервере ключ прописан в `/root/.ssh/authorized_keys` с принудительной командой, поэтому оболочку по нему получить нельзя.
+
+Для выкатки не используйте `docker compose down`: он останавливает Directus и базу, и лендинг остаётся без FAQ и формы заявки. Изменения в инфраструктурных сервисах (`directus`, `database`, `cache`) применяются вручную на сервере командой `docker compose up -d`, без `down`.
