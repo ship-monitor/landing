@@ -27,6 +27,13 @@
           <p class="mt-3 text-sm leading-6 text-moonless-night/50">
             {{ step.text }}
           </p>
+          <NuxtLink
+            v-if="step.to"
+            :to="step.to"
+            class="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-electric-blue"
+          >
+            {{ step.linkLabel }}<span class="transition-transform group-hover:translate-x-1">→</span>
+          </NuxtLink>
         </li>
       </ol>
     </div>
@@ -39,12 +46,24 @@ import { useI18n } from "vue-i18n";
 
 import ShipHeading from "@/components/ShipHeading.vue";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-const steps = computed(() => [
+// Статья о журнале есть только на русском, поэтому ссылка показывается в ru-версии.
+const hasContentPages = computed(() => locale.value === "ru");
+
+const steps = computed<
+  Array<{ title: string; text: string; to?: string; linkLabel?: string }>
+>(() => [
   { title: t("arch.step1Title"), text: t("arch.step1Text") },
   { title: t("arch.step2Title"), text: t("arch.step2Text") },
   { title: t("arch.step3Title"), text: t("arch.step3Text") },
-  { title: t("arch.step4Title"), text: t("arch.step4Text") },
+  {
+    title: t("arch.step4Title"),
+    text: t("arch.step4Text"),
+    to: hasContentPages.value
+      ? "/zhurnal-temperatury-holodilnogo-oborudovaniya"
+      : undefined,
+    linkLabel: t("arch.journalLink"),
+  },
 ]);
 </script>

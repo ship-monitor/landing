@@ -22,6 +22,13 @@
           <p class="mt-3 text-sm leading-6 text-moonless-night/50">
             {{ segment.text }}
           </p>
+          <NuxtLink
+            v-if="segment.to"
+            :to="segment.to"
+            class="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-electric-blue"
+          >
+            {{ segment.linkLabel }}<span class="transition-transform group-hover:translate-x-1">→</span>
+          </NuxtLink>
         </article>
       </div>
     </div>
@@ -34,14 +41,29 @@ import { useI18n } from "vue-i18n";
 
 import ShipHeading from "@/components/ShipHeading.vue";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-const segments = computed(() => [
+// Отдельные страницы есть только на русском, поэтому ссылки показываются в ru-версии.
+const hasContentPages = computed(() => locale.value === "ru");
+
+const segments = computed<
+  Array<{ title: string; text: string; to?: string; linkLabel?: string }>
+>(() => [
   { title: t("segments.seg1Title"), text: t("segments.seg1Text") },
-  { title: t("segments.seg2Title"), text: t("segments.seg2Text") },
+  {
+    title: t("segments.seg2Title"),
+    text: t("segments.seg2Text"),
+    to: hasContentPages.value ? "/kontrol-temperatury-sklada" : undefined,
+    linkLabel: t("segments.learnMoreWarehouse"),
+  },
   { title: t("segments.seg3Title"), text: t("segments.seg3Text") },
   { title: t("segments.seg4Title"), text: t("segments.seg4Text") },
-  { title: t("segments.seg5Title"), text: t("segments.seg5Text") },
+  {
+    title: t("segments.seg5Title"),
+    text: t("segments.seg5Text"),
+    to: hasContentPages.value ? "/kontrol-temperatury-dlya-obshchepita" : undefined,
+    linkLabel: t("segments.learnMoreCatering"),
+  },
   { title: t("segments.seg6Title"), text: t("segments.seg6Text") },
 ]);
 </script>

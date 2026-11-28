@@ -171,6 +171,44 @@
   .ship-badge-muted {
     @apply bg-ink-100 text-ink-500 ring-1 ring-inset ring-ink-200;
   }
+
+  /* --- Типографика контентных страниц --- */
+  .article-body h2 {
+    @apply mt-12 mb-4 text-2xl sm:text-3xl font-bold leading-tight tracking-[-0.02em];
+  }
+
+  .article-body h3 {
+    @apply mt-8 mb-3 text-xl font-bold;
+  }
+
+  .article-body p {
+    @apply mt-4 leading-7 text-moonless-night/80;
+  }
+
+  .article-body ul,
+  .article-body ol {
+    @apply mt-4 space-y-2 pl-6 leading-7 text-moonless-night/80;
+  }
+
+  .article-body ul {
+    @apply list-disc;
+  }
+
+  .article-body ol {
+    @apply list-decimal;
+  }
+
+  .article-body a {
+    @apply text-electric-blue underline underline-offset-4 hover:text-electric-blue/80;
+  }
+
+  .article-body strong {
+    @apply font-semibold text-moonless-night;
+  }
+
+  .article-body blockquote {
+    @apply mt-4 border-l-4 border-electric-blue pl-4 leading-7 text-moonless-night/80;
+  }
 }
 
 /* ============================================================

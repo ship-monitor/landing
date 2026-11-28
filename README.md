@@ -6,7 +6,8 @@
 
 ## Что внутри
 
-- Страницы: `/` (ru) и `/en` (en) — контент один (`app/components/LandingPage.vue`), различается SEO-локаль.
+- Страницы: `/` (ru) и `/en/` (en) — контент один (`app/components/LandingPage.vue`), различается SEO-локаль.
+- Контентные страницы (только ru): `/zhurnal-temperatury-holodilnogo-oborudovaniya`, `/kontrol-temperatury-dlya-obshchepita`, `/kontrol-temperatury-sklada`. Новые страницы добавляйте в белый список `public/robots.txt` и в `public/sitemap.xml`.
 - SEO (title/description, canonical, hreflang, OG, JSON-LD Organization/WebSite/FAQPage) — `app/composables/useLandingSeo.ts`.
 - FAQ и roadmap тянутся из Directus CMS **на сервере** через `useAsyncData` в страницах; модульное состояние композаблов работает как серверный кэш процесса.
 - vue-i18n инстанс создаётся на каждый запрос (`app/plugins/i18n.ts`); переговоры локали первого визита — на клиенте (`app/middleware/locale.global.ts`).

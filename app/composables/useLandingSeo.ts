@@ -36,6 +36,51 @@ const SEO: Record<
   },
 };
 
+export interface ContentPageSeo {
+  path: string;
+  title: string;
+  description: string;
+  ogDescription: string;
+  publishedAt: string;
+  modifiedAt: string;
+  article?: boolean;
+  faq?: Array<{ question: string; answer: string }>;
+}
+
+type JsonLdScript = {
+  type: "application/ld+json";
+  innerHTML: string;
+};
+
+const escapeJsonLd = (value: string): string => value.replace(/</g, "\\u003c");
+
+const buildSiteJsonLd = (siteName: string, locale: AppLocale) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: siteName,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/logo.webp`,
+      email: "support@ship-monitor.ru",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: siteName,
+      inLanguage: locale,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+});
+
+const jsonLdScript = (data: unknown): JsonLdScript => ({
+  type: "application/ld+json",
+  innerHTML: escapeJsonLd(JSON.stringify(data)),
+});
+
 export function useLandingSeo(locale: AppLocale): void {
   const { faqItems } = useFaq();
   const seo = SEO[locale];
@@ -58,27 +103,7 @@ export function useLandingSeo(locale: AppLocale): void {
     twitterCard: "summary",
   });
 
-  const siteJsonLd = computed(() => ({
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: seo.siteName,
-        url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/logo.webp`,
-        email: "support@ship-monitor.ru",
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
-        name: seo.siteName,
-        inLanguage: locale,
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      },
-    ],
-  }));
+  const siteJsonLd = computed(() => buildSiteJsonLd(seo.siteName, locale));
 
   const faqJsonLd = computed(() => {
     const items = faqItems.value;
@@ -95,24 +120,11 @@ export function useLandingSeo(locale: AppLocale): void {
     };
   });
 
-  const escapeJsonLd = (value: string): string => value.replace(/</g, "\\u003c");
-
-  const jsonLdScripts = computed(() => {
-    const scripts: Array<{
-      type: "application/ld+json";
-      innerHTML: string;
-    }> = [
-      {
-        type: "application/ld+json",
-        innerHTML: escapeJsonLd(JSON.stringify(siteJsonLd.value)),
-      },
-    ];
+  const jsonLdScripts = computed<JsonLdScript[]>(() => {
+    const scripts: JsonLdScript[] = [jsonLdScript(siteJsonLd.value)];
 
     if (faqJsonLd.value) {
-      scripts.push({
-        type: "application/ld+json",
-        innerHTML: escapeJsonLd(JSON.stringify(faqJsonLd.value)),
-      });
+      scripts.push(jsonLdScript(faqJsonLd.value));
     }
 
     return scripts;
@@ -127,5 +139,68 @@ export function useLandingSeo(locale: AppLocale): void {
       { rel: "preload", as: "image", href: headerLogo },
     ],
     script: jsonLdScripts,
+  });
+}
+
+export function useContentPageSeo(page: ContentPageSeo): void {
+  const url = `${SITE_URL}${page.path}`;
+
+  useSeoMeta({
+    title: page.title,
+    description: page.description,
+    ogType: page.article ? "article" : "website",
+    ogSiteName: "ColdStat",
+    ogTitle: page.title,
+    ogDescription: page.ogDescription,
+    ogUrl: url,
+    ogImage: `${SITE_URL}/og-cover.png`,
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: "ColdStat",
+    ogLocale: "ru_RU",
+    articlePublishedTime: page.article ? page.publishedAt : undefined,
+    articleModifiedTime: page.article ? page.modifiedAt : undefined,
+    twitterCard: "summary",
+  });
+
+  const scripts: JsonLdScript[] = [jsonLdScript(buildSiteJsonLd("ColdStat", "ru"))];
+
+  if (page.article) {
+    scripts.push(
+      jsonLdScript({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: page.title,
+        description: page.description,
+        inLanguage: "ru",
+        datePublished: page.publishedAt,
+        dateModified: page.modifiedAt,
+        mainEntityOfPage: url,
+        author: { "@type": "Organization", "@id": `${SITE_URL}/#organization` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      }),
+    );
+  }
+
+  if (page.faq && page.faq.length > 0) {
+    scripts.push(
+      jsonLdScript({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: page.faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      }),
+    );
+  }
+
+  useHead({
+    link: [
+      { rel: "canonical", href: url },
+      { rel: "preload", as: "image", href: headerLogo },
+    ],
+    script: scripts,
   });
 }

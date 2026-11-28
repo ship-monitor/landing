@@ -33,6 +33,7 @@ export const messages = {
       step4Title: "Телефон звенит раньше, чем испортился товар",
       step4Text:
         "Все камеры — на одном экране в личном кабинете. Температура вышла за порог — уведомление на сайте, push или SMS. Журналы ХАССП и отчёты для СЭС выгружаются в один клик.",
+      journalLink: "Как ведётся журнал температуры",
     },
     segments: {
       heading: "Кому это нужно",
@@ -57,6 +58,8 @@ export const messages = {
       seg6Title: "Транспорт и рефрижераторы",
       seg6Text:
         "Мониторинг рефрижераторов в пути: работает как регистратор температуры для рефрижераторов, но с онлайн-доступом. Датчик с аварийной батареей продолжает писать температуру, даже если водитель заглушил машину.",
+      learnMoreWarehouse: "Контроль температуры склада",
+      learnMoreCatering: "Контроль температуры для общепита",
     },
     roadmap: {
       heading: "Дорожная карта",
@@ -227,6 +230,7 @@ export const messages = {
       step4Title: "Your phone rings before the goods spoil",
       step4Text:
         "Every chamber on one screen in your dashboard. Temperature leaves the threshold — you get a web, push or SMS notification. HACCP logs and hygiene reports export in one click.",
+      journalLink: "How the temperature log works",
     },
     segments: {
       heading: "Who it is for",

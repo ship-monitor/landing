@@ -24,6 +24,13 @@ const navLinks = computed(() => [
 
 const scrollToSection = (anchor: string) => {
   mobileMenuOpen.value = false;
+
+  // На внутренних страницах секций нет: ведём на главную с нужным якорем.
+  if (route.path !== "/") {
+    navigateTo(`/${anchor}`);
+    return;
+  }
+
   const element = document.querySelector(anchor);
   if (element) {
     const headerHeight = 80; // Примерная высота header
@@ -58,7 +65,7 @@ const scrollToSection = (anchor: string) => {
             <a
               v-for="link in navLinks"
               :key="link.to"
-              :href="link.to"
+              :href="`/${link.to}`"
               class="hover:text-electric-blue text-center transition-all duration-300 text-lg cursor-pointer"
               @click.prevent="scrollToSection(link.to)"
             >
@@ -138,7 +145,7 @@ const scrollToSection = (anchor: string) => {
             <a
               v-for="link in navLinks"
               :key="link.to"
-              :href="link.to"
+              :href="`/${link.to}`"
               class="block px-4 py-3 rounded-xl text-lg hover:bg-cotton hover:text-electric-blue transition-colors cursor-pointer"
               @click.prevent="scrollToSection(link.to)"
             >
