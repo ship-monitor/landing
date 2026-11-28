@@ -4,7 +4,7 @@ import { useFaq } from "@/composables/useFaq";
 import type { AppLocale } from "@/i18n";
 import bigLogo from "@/assets/big-logo.webp";
 
-const SITE_URL = "https://ship-monitor.ru";
+const SITE_URL = "https://coldstat.ru";
 
 const SEO: Record<
   AppLocale,
