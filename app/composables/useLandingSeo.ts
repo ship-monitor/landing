@@ -2,7 +2,7 @@ import { computed } from "vue";
 
 import { useFaq } from "@/composables/useFaq";
 import type { AppLocale } from "@/i18n";
-import bigLogo from "@/assets/big-logo.webp";
+import headerLogo from "@/assets/logo-horizontal.webp";
 
 const SITE_URL = "https://coldstat.ru";
 
@@ -49,7 +49,10 @@ export function useLandingSeo(locale: AppLocale): void {
     ogTitle: seo.siteName,
     ogDescription: seo.ogDescription,
     ogUrl: canonical,
-    ogImage: `${SITE_URL}/logo.webp`,
+    ogImage: `${SITE_URL}/og-cover.png`,
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: "ColdStat",
     ogLocale: seo.ogLocale,
     ogLocaleAlternate: locale === "en" ? "ru_RU" : "en_US",
     twitterCard: "summary",
@@ -121,7 +124,7 @@ export function useLandingSeo(locale: AppLocale): void {
       { rel: "alternate", hreflang: "ru", href: `${SITE_URL}/` },
       { rel: "alternate", hreflang: "en", href: `${SITE_URL}/en/` },
       { rel: "alternate", hreflang: "x-default", href: `${SITE_URL}/` },
-      { rel: "preload", as: "image", href: bigLogo },
+      { rel: "preload", as: "image", href: headerLogo },
     ],
     script: jsonLdScripts,
   });

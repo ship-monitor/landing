@@ -4,8 +4,8 @@ import { useI18n } from "vue-i18n";
 
 import { saveLocaleChoice, type AppLocale } from "@/i18n";
 import { SUPPORT_EMAIL } from "@/constants/contacts";
-import BIG_LOGO_D from "@/assets/big-logo-dark.webp";
-import BIG_LOGO from "@/assets/big-logo.webp";
+import LOGO from "@/assets/logo-horizontal.webp";
+import LOGO_DARK from "@/assets/logo-horizontal-dark.webp";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -41,16 +41,16 @@ const scrollToSection = (anchor: string) => {
   <div class="bg-cotton text-moonless-night selection:bg-moonless-night selection:text-cotton">
     <header class="fixed top-0 left-0 right-0 z-50 bg-cotton border-b border-moonless-night/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-3 sm:py-4">
+        <div class="flex justify-between items-center py-3 sm:py-5">
           <!-- Логотип -->
           <div class="flex items-center">
-            <div class=" sm:w-32 sm:h-12 shrink-0">
-              <img
-                :src="BIG_LOGO"
-                alt="ColdStat"
-                class="w-full h-full object-contain"
-              >
-            </div>
+            <img
+              :src="LOGO"
+              alt="ColdStat"
+              width="160"
+              height="40"
+              class="h-10 w-40 shrink-0 object-contain"
+            >
           </div>
 
           <!-- Десктоп-меню -->
@@ -174,10 +174,12 @@ const scrollToSection = (anchor: string) => {
     <footer class="bg-moonless-night text-cotton/50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div class="w-24 h-24 sm:w-32 sm:h-12 shrink-0">
+          <div class="h-10 w-40 shrink-0">
             <img
-              :src="BIG_LOGO_D"
+              :src="LOGO_DARK"
               alt="ColdStat"
+              width="160"
+              height="40"
               class="w-full h-full object-contain"
             >
           </div>

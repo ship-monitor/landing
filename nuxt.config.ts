@@ -28,7 +28,13 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: "icon", type: "image/webp", href: "/logo.webp" },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "256x256",
+          href: "/favicon.png",
+        },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         {
           rel: "preconnect",
           href: "https://cms.coldstat.ru",
@@ -49,6 +55,15 @@ export default defineNuxtConfig({
   nitro: {
     routeRules: {
       "/logo.webp": {
+        headers: { "cache-control": "public, max-age=86400" },
+      },
+      "/favicon.png": {
+        headers: { "cache-control": "public, max-age=86400" },
+      },
+      "/apple-touch-icon.png": {
+        headers: { "cache-control": "public, max-age=86400" },
+      },
+      "/og-cover.png": {
         headers: { "cache-control": "public, max-age=86400" },
       },
       "/Dobryak_font.ttf": {
