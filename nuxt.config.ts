@@ -22,6 +22,7 @@ export default defineNuxtConfig({
     head: {
       meta: [
         { name: "yandex-verification", content: "4bde25607dc35e04" },
+        { name: "yandex-verification", content: "8fc1723347b5d8a7" },
         {
           name: "google-site-verification",
           content: "hr-Lcolt4Ic0qKPom9bmBwKHT87NvhbFYVEmIFOtVjg",

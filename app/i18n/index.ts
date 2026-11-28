@@ -54,5 +54,7 @@ export function negotiateFirstVisitLocale(): AppLocale {
 }
 
 export function isBotUserAgent(): boolean {
-  return /bot|crawl|spider|slurp|headless/i.test(navigator.userAgent);
+  return /bot|crawl|spider|slurp|headless|google|yandex/i.test(
+    navigator.userAgent,
+  );
 }
