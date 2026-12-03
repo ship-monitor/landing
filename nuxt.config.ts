@@ -52,6 +52,10 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    cmsUrl: "https://cms.coldstat.ru",
+  },
+
   nitro: {
     storage: {
       // Снимок контента CMS из scripts/snapshot-cms.mjs; читает server/api/cms/snapshot.get.ts.

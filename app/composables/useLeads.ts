@@ -1,5 +1,4 @@
 import { ref } from "vue";
-import cmsApi from "@/composables/api_cms";
 import type { LeadRequest } from "@/types/lead";
 
 const isLoading = ref(false);
@@ -13,15 +12,17 @@ export const useLeads = () => {
     isLoading.value = true;
     error.value = null;
     try {
-      const response = await cmsApi.post("/items/leads", leadData);
-      if (response.status === 200 || response.status === 201) {
-        return null;
-      }
-      error.value = `Не удалось отправить заявку (код ${response.status}). Попробуйте ещё раз или напишите нам.`;
-      return error.value;
-    } catch {
+      await $fetch("/api/leads", { method: "POST", body: leadData });
+      return null;
+    } catch (err) {
+      const status =
+        typeof err === "object" && err !== null && "status" in err
+          ? (err as { status: unknown }).status
+          : undefined;
       error.value =
-        "Не удалось отправить заявку: проверьте соединение и попробуйте ещё раз.";
+        typeof status === "number"
+          ? `Не удалось отправить заявку (код ${status}). Попробуйте ещё раз или напишите нам.`
+          : "Не удалось отправить заявку: проверьте соединение и попробуйте ещё раз.";
       return error.value;
     } finally {
       isLoading.value = false;

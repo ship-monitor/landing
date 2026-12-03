@@ -63,7 +63,7 @@ const buildSiteJsonLd = (siteName: string, locale: AppLocale) => ({
       name: siteName,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/logo.webp`,
-      email: "support@ship-monitor.ru",
+      email: "coldstat.support@gmail.com",
     },
     {
       "@type": "WebSite",
