@@ -28,7 +28,7 @@ if (data.value) {
   hydrateRoadmapItems(data.value.roadmap);
 }
 
-useLandingSeo("ru");
+useLandingSeo();
 </script>
 
 <template>

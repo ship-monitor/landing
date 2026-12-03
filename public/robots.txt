@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /$
-Allow: /en$
-Allow: /en/$
 Allow: /zhurnal-temperatury-holodilnogo-oborudovaniya
 Allow: /kontrol-temperatury-dlya-obshchepita
 Allow: /kontrol-temperatury-sklada

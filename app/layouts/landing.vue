@@ -2,17 +2,12 @@
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { saveLocaleChoice, type AppLocale } from "@/i18n";
 import { SUPPORT_EMAIL } from "@/constants/contacts";
 import LOGO from "@/assets/logo-horizontal.webp";
 import LOGO_DARK from "@/assets/logo-horizontal-dark.webp";
 
 const { t } = useI18n();
 const route = useRoute();
-
-const selectLocale = (locale: AppLocale) => {
-  saveLocaleChoice(locale);
-};
 
 const mobileMenuOpen = ref(false);
 
@@ -50,14 +45,15 @@ const scrollToSection = (anchor: string) => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center py-3 sm:py-5">
           <!-- Логотип -->
-          <div class="flex items-center">
+          <div class="flex gap-1 items-center">
             <img
               :src="LOGO"
-              alt="ColdStat"
-              width="160"
+              alt="КолдСтат"
+              width=""
               height="40"
-              class="h-10 w-40 shrink-0 object-contain"
+              class="h-10 shrink-0 object-contain"
             >
+            <span class="font-extrabold text-3xl text-[#092E62]">Колд<span class="text-[#0586E8]">Стат</span></span>
           </div>
 
           <!-- Десктоп-меню -->
@@ -74,25 +70,6 @@ const scrollToSection = (anchor: string) => {
           </nav>
 
           <div class="flex items-center gap-2">
-            <nav class="hidden md:flex gap-1 rounded-full border border-moonless-night/15 p-1 text-sm">
-              <NuxtLink
-                to="/"
-                class="rounded-full px-3 py-1 transition-colors"
-                :class="route.path === '/' ? 'bg-electric-blue text-cotton' : 'hover:text-electric-blue'"
-                @click="selectLocale('ru')"
-              >
-                RU
-              </NuxtLink>
-              <NuxtLink
-                to="/en/"
-                class="rounded-full px-3 py-1 transition-colors"
-                :class="route.path === '/en/' ? 'bg-electric-blue text-cotton' : 'hover:text-electric-blue'"
-                @click="selectLocale('en')"
-              >
-                EN
-              </NuxtLink>
-            </nav>
-
             <!-- Бургер (мобильное) -->
             <button
               class="md:hidden p-2 -mr-2 text-moonless-night"
@@ -151,24 +128,6 @@ const scrollToSection = (anchor: string) => {
             >
               {{ link.label }}
             </a>
-            <div class="flex gap-2 px-4 pt-3 text-lg">
-              <NuxtLink
-                to="/"
-                class="rounded-full border border-moonless-night/15 px-4 py-2"
-                :class="route.path === '/' ? 'bg-electric-blue text-cotton border-electric-blue' : ''"
-                @click="selectLocale('ru')"
-              >
-                RU
-              </NuxtLink>
-              <NuxtLink
-                to="/en/"
-                class="rounded-full border border-moonless-night/15 px-4 py-2"
-                :class="route.path === '/en/' ? 'bg-electric-blue text-cotton border-electric-blue' : ''"
-                @click="selectLocale('en')"
-              >
-                EN
-              </NuxtLink>
-            </div>
           </div>
         </nav>
       </Transition>
@@ -181,17 +140,19 @@ const scrollToSection = (anchor: string) => {
     <footer class="bg-moonless-night text-cotton/50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div class="h-10 w-40 shrink-0">
+          <div class="h-10 w-40 shrink-0 flex gap-1">
             <img
               :src="LOGO_DARK"
-              alt="ColdStat"
+              alt="КолдСтат"
               width="160"
               height="40"
               class="w-full h-full object-contain"
             >
+            <span class="font-extrabold text-3xl text-white">Колд<span class="text-[#0586E8]">Стат</span></span>
+
           </div>
           <p class="text-xs sm:text-sm text-center">
-            © {{ new Date().getFullYear() }} ColdStat · {{ $t("layout.footerNote") }}
+            © {{ new Date().getFullYear() }} КолдСтат · {{ $t("layout.footerNote") }}
           </p>
           <a
             :href="`mailto:${SUPPORT_EMAIL}`"

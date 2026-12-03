@@ -1,16 +1,16 @@
 # coldstat-landing
 
-Публичный лендинг «ColdStat» (ship-monitor.ru) на **Nuxt 4 + SSR**.
+Публичный лендинг «КолдСтат» (ship-monitor.ru) на **Nuxt 4 + SSR**.
 
 Отдельном проектом живёт кабинет пользователя (CSR SPA, репозиторий `coldstat-frontend`); ссылка на него — из этого README и `app/constants/` при необходимости.
 
 ## Что внутри
 
-- Страницы: `/` (ru) и `/en/` (en) — контент один (`app/components/LandingPage.vue`), различается SEO-локаль.
+- Страница `/` (ru) — контент в `app/components/LandingPage.vue`; старые адреса `/en` и `/en/**` отдают 301-редирект на `/` (routeRules в `nuxt.config.ts`).
 - Контентные страницы (только ru): `/zhurnal-temperatury-holodilnogo-oborudovaniya`, `/kontrol-temperatury-dlya-obshchepita`, `/kontrol-temperatury-sklada`. Новые страницы добавляйте в белый список `public/robots.txt` и в `public/sitemap.xml`.
 - SEO (title/description, canonical, hreflang, OG, JSON-LD Organization/WebSite/FAQPage) — `app/composables/useLandingSeo.ts`.
 - FAQ и roadmap тянутся из Directus CMS **на сервере** через `useAsyncData` в страницах; модульное состояние композаблов работает как серверный кэш процесса.
-- vue-i18n инстанс создаётся на каждый запрос (`app/plugins/i18n.ts`); переговоры локали первого визита — на клиенте (`app/middleware/locale.global.ts`).
+- vue-i18n инстанс создаётся на каждый запрос (`app/plugins/i18n.ts`); локаль одна — ru.
 - Форма заявки пишет лиды в Directus (`app/composables/useLeads.ts`).
 - Yandex.Metrika: инлайн-инициализация в `nuxt.config.ts` (`app.head`), хиты клиентской навигации — `app/plugins/metrika.client.ts`.
 
@@ -35,7 +35,7 @@ docker build -t coldstat-landing --build-arg VITE_CMS_URL=https://cms.coldstat.r
 docker run -p 3000:3000 coldstat-landing
 ```
 
-Продакшен-рантайм — Node: `node .output/server/index.mjs`, порт 3000 (задаётся `NITRO_PORT`). Реверс-прокси на сервере должен проксировать `coldstat.ru` (включая `/en/`) на этот порт.
+Продакшен-рантайм — Node: `node .output/server/index.mjs`, порт 3000 (задаётся `NITRO_PORT`). Реверс-прокси на сервере должен проксировать `coldstat.ru` на этот порт.
 
 ## Деплой
 

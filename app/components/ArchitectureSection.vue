@@ -46,10 +46,7 @@ import { useI18n } from "vue-i18n";
 
 import ShipHeading from "@/components/ShipHeading.vue";
 
-const { t, locale } = useI18n();
-
-// Статья о журнале есть только на русском, поэтому ссылка показывается в ru-версии.
-const hasContentPages = computed(() => locale.value === "ru");
+const { t } = useI18n();
 
 const steps = computed<
   Array<{ title: string; text: string; to?: string; linkLabel?: string }>
@@ -60,9 +57,7 @@ const steps = computed<
   {
     title: t("arch.step4Title"),
     text: t("arch.step4Text"),
-    to: hasContentPages.value
-      ? "/zhurnal-temperatury-holodilnogo-oborudovaniya"
-      : undefined,
+    to: "/zhurnal-temperatury-holodilnogo-oborudovaniya",
     linkLabel: t("arch.journalLink"),
   },
 ]);

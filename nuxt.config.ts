@@ -62,6 +62,12 @@ export default defineNuxtConfig({
       cms: { driver: "fs", base: "./.output/server" },
     },
     routeRules: {
+      "/en": {
+        redirect: { to: "/", statusCode: 301 },
+      },
+      "/en/**": {
+        redirect: { to: "/", statusCode: 301 },
+      },
       "/logo.webp": {
         headers: { "cache-control": "public, max-age=86400" },
       },

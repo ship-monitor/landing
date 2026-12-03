@@ -41,10 +41,7 @@ import { useI18n } from "vue-i18n";
 
 import ShipHeading from "@/components/ShipHeading.vue";
 
-const { t, locale } = useI18n();
-
-// Отдельные страницы есть только на русском, поэтому ссылки показываются в ru-версии.
-const hasContentPages = computed(() => locale.value === "ru");
+const { t } = useI18n();
 
 const segments = computed<
   Array<{ title: string; text: string; to?: string; linkLabel?: string }>
@@ -53,7 +50,7 @@ const segments = computed<
   {
     title: t("segments.seg2Title"),
     text: t("segments.seg2Text"),
-    to: hasContentPages.value ? "/kontrol-temperatury-sklada" : undefined,
+    to: "/kontrol-temperatury-sklada",
     linkLabel: t("segments.learnMoreWarehouse"),
   },
   { title: t("segments.seg3Title"), text: t("segments.seg3Text") },
@@ -61,7 +58,7 @@ const segments = computed<
   {
     title: t("segments.seg5Title"),
     text: t("segments.seg5Text"),
-    to: hasContentPages.value ? "/kontrol-temperatury-dlya-obshchepita" : undefined,
+    to: "/kontrol-temperatury-dlya-obshchepita",
     linkLabel: t("segments.learnMoreCatering"),
   },
   { title: t("segments.seg6Title"), text: t("segments.seg6Text") },
