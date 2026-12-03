@@ -42,7 +42,7 @@ const footerLinks = computed<FooterSocialLink[]>(() =>
 <template>
   <nav
     v-if="footerLinks.length > 0"
-    class="flex items-center gap-3"
+    class="flex items-center gap-1 mt-4"
     :aria-label="$t('layout.social')"
   >
     <a
@@ -58,7 +58,7 @@ const footerLinks = computed<FooterSocialLink[]>(() =>
       <img
         :src="imageUrl"
         :alt="label"
-        class="h-5 w-5 object-contain"
+        class="h-full w-full rounded-4xl object-contain"
         loading="lazy"
       >
     </a>

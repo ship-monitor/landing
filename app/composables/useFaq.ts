@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { localeRef } from "@/i18n";
 import cmsApi from "@/composables/api_cms";
 import { useCmsSnapshot, type SnapshotLoader } from "@/composables/useCmsSnapshot";
+import { createCmsCache } from "@/utils/cms_cache";
 import { pickTranslation } from "@/utils/cms_locale";
 import type { FaqItem, FaqResponse } from "@/types/faq";
 
@@ -15,6 +16,7 @@ const error = ref<string | null>(null);
 
 let translationsSupported = true;
 let inflight: Promise<void> | null = null;
+const cache = createCmsCache();
 
 function localize(item: FaqItem, locale: string): FaqItem {
   return {
@@ -26,6 +28,7 @@ function localize(item: FaqItem, locale: string): FaqItem {
 }
 
 async function doFetch(loadSnapshot: SnapshotLoader | null): Promise<void> {
+  const loading = cache.startLoading();
   error.value = null;
 
   try {
@@ -70,6 +73,10 @@ async function doFetch(loadSnapshot: SnapshotLoader | null): Promise<void> {
       // Без снимка страница останется без FAQ, как раньше.
     }
   }
+
+  // Отмечаем и при ошибке: устаревшие данные остаются, а CMS не дёргаем
+  // на каждом запросе, пока она недоступна.
+  cache.touch(loading);
 }
 
 export const useFaq = () => {
@@ -77,7 +84,10 @@ export const useFaq = () => {
   const loadSnapshot = useCmsSnapshot();
 
   const fetchFaq = (): Promise<void> => {
-    if (rawItems.value.length > 0) return Promise.resolve();
+    // TTL действует только на сервере: клиентские данные приходят из payload.
+    if (rawItems.value.length > 0 && (!import.meta.server || cache.isFresh())) {
+      return Promise.resolve();
+    }
     if (!inflight) {
       isLoading.value = true;
       inflight = doFetch(loadSnapshot).finally(() => {

@@ -7,6 +7,10 @@ services:
         VITE_API_URL: ${CLOUD_BACKEND_URL:?CLOUD_BACKEND_URL is required}
     ports:
       - "4000:3000"
+    environment:
+      # Секрет вебхука, которым Directus сбрасывает кэш CMS (поток в админке,
+      # адрес /api/cms/revalidate). Пустой — адрес выключен, остаётся только TTL.
+      NUXT_CMS_REVALIDATE_SECRET: "${CMS_REVALIDATE_SECRET:-}"
     restart: unless-stopped
   database:
     # PostgreSQL 13 EOL: мажорный апгрейд требует dump/restore (см. README).

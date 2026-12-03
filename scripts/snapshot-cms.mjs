@@ -14,7 +14,7 @@ const OUTPUT = path.join(
 const collections = {
   faq: "/items/faq?fields=*,translations.*",
   roadmap: "/items/roadmap_items?fields=*,translations.*",
-  links: "/items/links?fields=id,url,display_name,sort,image.id",
+  links: "/items/links?fields=*",
 };
 
 const snapshot = {};

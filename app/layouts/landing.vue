@@ -178,12 +178,13 @@ const scrollToSection = (anchor: string) => {
           <p class="text-xs sm:text-sm text-center">
             © {{ new Date().getFullYear() }} КолдСтат · {{ $t("layout.footerNote") }}
           </p>
-          <SocialLinks :links="linkItems" />
           <a
             :href="`mailto:${SUPPORT_EMAIL}`"
             class="text-xs sm:text-sm text-electric-blue hover:text-electric-blue/80 transition-colors"
           >{{ SUPPORT_EMAIL }}</a>
         </div>
+          <SocialLinks class="w-1/3" :links="linkItems" />
+
       </div>
     </footer>
   </div>

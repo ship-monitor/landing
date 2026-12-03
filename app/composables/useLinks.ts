@@ -2,6 +2,7 @@ import { computed, ref } from "vue";
 
 import cmsApi from "@/composables/api_cms";
 import { useCmsSnapshot, type SnapshotLoader } from "@/composables/useCmsSnapshot";
+import { createCmsCache } from "@/utils/cms_cache";
 import type { LinkItem, LinkItemsResponse } from "@/types/links";
 
 // Модульное состояние живёт до процесса сервера и работает как кэш CMS.
@@ -12,19 +13,22 @@ const isLoading = ref(false);
 const error = ref<string | null>(null);
 
 let inflight: Promise<void> | null = null;
+const cache = createCmsCache();
 
-const FIELDS = "id,url,display_name,sort,image.id";
+// Явный список полей Directus отклоняет целиком (403), если хоть одного поля
+// нет в коллекции или в правах политики Public. fields=* отдаёт только
+// существующие разрешённые поля: sort необязателен, image приходит строкой id.
+const ENDPOINT = "/items/links?fields=*";
 
 const sortItems = (items: LinkItem[]): LinkItem[] =>
   items.sort((a, b) => (a.sort ?? a.id) - (b.sort ?? b.id));
 
 async function doFetch(loadSnapshot: SnapshotLoader | null): Promise<void> {
+  const loading = cache.startLoading();
   error.value = null;
 
   try {
-    const response = await cmsApi.get<LinkItemsResponse>(
-      `/items/links?fields=${FIELDS}`,
-    );
+    const response = await cmsApi.get<LinkItemsResponse>(ENDPOINT);
 
     const items =
       response.status === 200 && response.data
@@ -54,13 +58,20 @@ async function doFetch(loadSnapshot: SnapshotLoader | null): Promise<void> {
       // Без снимка футер останется без соцсетей, как раньше.
     }
   }
+
+  // Отмечаем и при ошибке: устаревшие данные остаются, а CMS не дёргаем
+  // на каждом запросе, пока она недоступна.
+  cache.touch(loading);
 }
 
 export const useLinks = () => {
   const loadSnapshot = useCmsSnapshot();
 
   const fetchLinks = (): Promise<void> => {
-    if (rawItems.value.length > 0) return Promise.resolve();
+    // TTL действует только на сервере: клиентские данные приходят из payload.
+    if (rawItems.value.length > 0 && (!import.meta.server || cache.isFresh())) {
+      return Promise.resolve();
+    }
     if (!inflight) {
       isLoading.value = true;
       inflight = doFetch(loadSnapshot).finally(() => {

@@ -54,6 +54,9 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     cmsUrl: "https://cms.coldstat.ru",
+    // Секрет вебхука сброса кэша CMS (NUXT_CMS_REVALIDATE_SECRET).
+    // Пустой — адрес /api/cms/revalidate выключен, остаётся только TTL.
+    cmsRevalidateSecret: "",
   },
 
   nitro: {
