@@ -9,7 +9,7 @@
 - Страница `/` (ru) — контент в `app/components/LandingPage.vue`; старые адреса `/en` и `/en/**` отдают 301-редирект на `/` (routeRules в `nuxt.config.ts`).
 - Контентные страницы (только ru): `/zhurnal-temperatury-holodilnogo-oborudovaniya`, `/kontrol-temperatury-dlya-obshchepita`, `/kontrol-temperatury-sklada`. Новые страницы добавляйте в белый список `public/robots.txt` и в `public/sitemap.xml`.
 - SEO (title/description, canonical, hreflang, OG, JSON-LD Organization/WebSite/FAQPage) — `app/composables/useLandingSeo.ts`.
-- FAQ и roadmap тянутся из Directus CMS **на сервере** через `useAsyncData` в страницах; модульное состояние композаблов работает как серверный кэш процесса.
+- FAQ и roadmap тянутся из Directus CMS **на сервере** через `useAsyncData` в страницах; модульное состояние композаблов работает как серверный кэш процесса. Ссылки на соцсети в футере — из коллекции `links` (поля `url`, `image` — файл из Directus, `display_name` для alt, `sort`); иконка выводится тегом `img` по адресу `assets/<file_id>`.
 - vue-i18n инстанс создаётся на каждый запрос (`app/plugins/i18n.ts`); локаль одна — ru.
 - Форма заявки пишет лиды в Directus (`app/composables/useLeads.ts`).
 - Yandex.Metrika: инлайн-инициализация в `nuxt.config.ts` (`app.head`), хиты клиентской навигации — `app/plugins/metrika.client.ts`.

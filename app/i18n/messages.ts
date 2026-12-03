@@ -8,6 +8,7 @@ export const messages = {
     layout: {
       menu: "Меню",
       footerNote: "Российское ПО",
+      social: "Соцсети",
     },
     hero: {
       tagline: "Автоматический контроль температуры холодильного оборудования 24/7",
