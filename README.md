@@ -57,4 +57,6 @@ docker run -p 3000:3000 coldstat-landing
 
 Ключ и отпечаток хоста лежат в секретах репозитория: `DEPLOY_SSH_KEY` и `SSH_KNOWN_HOSTS`. На сервере ключ прописан в `/root/.ssh/authorized_keys` с принудительной командой, поэтому оболочку по нему получить нельзя.
 
+Отслеживаемые файлы на сервере нельзя править руками: выкатка делает `git pull --ff-only` и падает, если файл (например, `docker-compose.yml`) изменён. Серверные отличия задавайте в `.env` рядом с `docker-compose.yml`: путь к файлам CMS — `DIRECTUS_UPLOADS_DIR` (на сервере `./directus/uploads`), секрет вебхука — `CMS_REVALIDATE_SECRET`.
+
 Для выкатки не используйте `docker compose down`: он останавливает Directus и базу, и лендинг остаётся без FAQ и формы заявки. Изменения в инфраструктурных сервисах (`directus`, `database`, `cache`) применяются вручную на сервере командой `docker compose up -d`, без `down`.

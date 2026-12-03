@@ -49,7 +49,9 @@ services:
     ports:
       - 8055:8055
     volumes:
-      - ../frontend/uploads:/directus/uploads
+      # Путь к файлам CMS на хосте; на сервере переопределяется в .env
+      # (DIRECTUS_UPLOADS_DIR=./directus/uploads), чтобы не править этот файл руками.
+      - "${DIRECTUS_UPLOADS_DIR:-../frontend/uploads}:/directus/uploads"
       - ../frontend/extensions:/directus/extensions
     depends_on:
       database:

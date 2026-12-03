@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-import cmsApi from "@/composables/api_cms";
+import cmsApi, { describeAxiosError } from "@/composables/api_cms";
 import { useCmsSnapshot, type SnapshotLoader } from "@/composables/useCmsSnapshot";
 import { createCmsCache } from "@/utils/cms_cache";
 import type { LinkItem, LinkItemsResponse } from "@/types/links";
@@ -42,7 +42,7 @@ async function doFetch(loadSnapshot: SnapshotLoader | null): Promise<void> {
     }
   } catch (err) {
     error.value = "Error fetching links";
-    console.error(err);
+    console.error(`[cms] links: ${describeAxiosError(err)}`);
   } finally {
     isLoading.value = false;
   }
@@ -59,8 +59,8 @@ async function doFetch(loadSnapshot: SnapshotLoader | null): Promise<void> {
     }
   }
 
-  // Отмечаем и при ошибке: устаревшие данные остаются, а CMS не дёргаем
-  // на каждом запросе, пока она недоступна.
+  // Отмечаем и при ошибке: устаревшие данные остаются, а если их нет — не ждём
+  // ответа CMS на каждом запросе, пока она недоступна.
   cache.touch(loading);
 }
 
@@ -68,8 +68,9 @@ export const useLinks = () => {
   const loadSnapshot = useCmsSnapshot();
 
   const fetchLinks = (): Promise<void> => {
-    // TTL действует только на сервере: клиентские данные приходят из payload.
-    if (rawItems.value.length > 0 && (!import.meta.server || cache.isFresh())) {
+    // На сервере после любой попытки, в том числе неудачной, не ходим в CMS до
+    // истечения TTL. На клиенте данные приходят из payload и не перезагружаются.
+    if (import.meta.server ? cache.isFresh() : rawItems.value.length > 0) {
       return Promise.resolve();
     }
     if (!inflight) {

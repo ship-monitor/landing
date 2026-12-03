@@ -12,4 +12,25 @@ const cmsApi = axios.create({
 export const cmsAssetUrl = (fileId: string): string =>
   `${CMS_URL}/assets/${fileId}`;
 
+// Короткое описание ошибки axios для лога: статус, адрес и причина от Directus.
+// Сам объект не логируем: вместе с запросом и сокетами это сотни строк.
+export const describeAxiosError = (err: unknown): string => {
+  if (!axios.isAxiosError(err)) {
+    return err instanceof Error ? err.message : String(err);
+  }
+
+  const data = err.response?.data as
+    | { errors?: { message?: string }[] }
+    | undefined;
+  const reason = data?.errors?.[0]?.message;
+
+  return [
+    `${err.message}${err.response ? ` (HTTP ${err.response.status})` : ""}`,
+    `[${(err.config?.method ?? "?").toUpperCase()} ${err.config?.baseURL ?? ""}${err.config?.url ?? ""}]`,
+    reason,
+  ]
+    .filter(Boolean)
+    .join(" ");
+};
+
 export default cmsApi;
