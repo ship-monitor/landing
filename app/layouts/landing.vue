@@ -5,9 +5,28 @@ import { useI18n } from "vue-i18n";
 import { SUPPORT_EMAIL } from "@/constants/contacts";
 import LOGO from "@/assets/logo-horizontal.webp";
 import LOGO_DARK from "@/assets/logo-horizontal-dark.webp";
+import SocialLinks from "@/components/SocialLinks.vue";
+import {
+  getRawLinkItems,
+  hydrateLinkItems,
+  useLinks,
+} from "@/composables/useLinks";
 
 const { t } = useI18n();
 const route = useRoute();
+
+const { linkItems, fetchLinks } = useLinks();
+
+// SSR: ссылки на соцсети грузятся на сервере до рендера и сериализуются
+// в payload — клиент гидратирует кэш без повторного запроса к CMS.
+const { data: linksData } = await useAsyncData("footer-links", async () => {
+  await fetchLinks();
+  return getRawLinkItems();
+});
+
+if (linksData.value) {
+  hydrateLinkItems(linksData.value);
+}
 
 const mobileMenuOpen = ref(false);
 
@@ -159,6 +178,7 @@ const scrollToSection = (anchor: string) => {
           <p class="text-xs sm:text-sm text-center">
             © {{ new Date().getFullYear() }} КолдСтат · {{ $t("layout.footerNote") }}
           </p>
+          <SocialLinks :links="linkItems" />
           <a
             :href="`mailto:${SUPPORT_EMAIL}`"
             class="text-xs sm:text-sm text-electric-blue hover:text-electric-blue/80 transition-colors"
