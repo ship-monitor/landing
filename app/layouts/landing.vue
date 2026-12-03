@@ -45,16 +45,19 @@ const scrollToSection = (anchor: string) => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center py-3 sm:py-5">
           <!-- Логотип -->
-          <div class="flex gap-1 items-center">
+          <NuxtLink
+            to="/"
+            class="flex gap-1 items-center"
+            @click="mobileMenuOpen = false"
+          >
             <img
               :src="LOGO"
               alt="КолдСтат"
-              width=""
               height="40"
               class="h-10 shrink-0 object-contain"
             >
             <span class="font-extrabold text-3xl text-[#092E62]">Колд<span class="text-[#0586E8]">Стат</span></span>
-          </div>
+          </NuxtLink>
 
           <!-- Десктоп-меню -->
           <nav class="hidden md:flex gap-10">
@@ -140,7 +143,10 @@ const scrollToSection = (anchor: string) => {
     <footer class="bg-moonless-night text-cotton/50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div class="h-10 w-40 shrink-0 flex gap-1">
+          <NuxtLink
+            to="/"
+            class="h-10 w-40 shrink-0 flex gap-1 items-center"
+          >
             <img
               :src="LOGO_DARK"
               alt="КолдСтат"
@@ -149,8 +155,7 @@ const scrollToSection = (anchor: string) => {
               class="w-full h-full object-contain"
             >
             <span class="font-extrabold text-3xl text-white">Колд<span class="text-[#0586E8]">Стат</span></span>
-
-          </div>
+          </NuxtLink>
           <p class="text-xs sm:text-sm text-center">
             © {{ new Date().getFullYear() }} КолдСтат · {{ $t("layout.footerNote") }}
           </p>

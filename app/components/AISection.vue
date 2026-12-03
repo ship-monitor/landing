@@ -24,7 +24,7 @@
               <div class="mt-9 grid h-14 place-items-center rounded-lg bg-[#1e2633] font-mono text-lg text-[#9ec5ff]">
                 +4.2°
               </div>
-              <span class="absolute bottom-5 left-5 font-extrabold">КолдСтат</span>
+              <span class="absolute bottom-18 left-4 font-extrabold">КолдСтат</span>
             </div>
           </div>
           <div class="p-6 sm:p-8">
@@ -88,7 +88,7 @@
               <div class="mt-8 grid h-12 place-items-center rounded-lg bg-[#1e2633] font-mono text-sm text-[#9ec5ff]">
                 ONLINE
               </div>
-              <span class="absolute bottom-4 left-5 font-extrabold">КолдСтат</span>
+              <span class="absolute bottom-4 left-4 font-extrabold">КолдСтат</span>
             </div>
           </div>
           <div class="p-6 sm:p-8">
